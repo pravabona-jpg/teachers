@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Classess - Teacher Landing Page</title>
+<meta name="description" content="Create courses with AI, review every lesson before publishing, and teach through self-paced courses, live batches or one-to-one sessions.">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Urbanist:wght@300;400;500&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* ============================================================
+   Classess design tokens (same as the NEET page / classess.com)
+   ============================================================ */
+:root{
+  --ink:#0E0F12;
+  --muted:#51555F;
+  --faint:#6B707C;
+  --card:#F5F7FA;
+  --page:#FFFFFF;
+  --night:#090B13;
+  --sk:#E2E7F0;
+
+  --blue:#2F6BF3;
+  --blue-deep:#1E4FEA;
+  --blue-tint:#E6EFFE;
+  --spot:#F2F6FE;
+
+  --g-green:#0F9D58;
+  --g-red:#DB4437;
+  --g-yellow:#F4B400;
+  --g-blue:#4285F4;
+
+  --display:"Urbanist","Urbanist Fallback",system-ui,sans-serif;
+  --body:"Geist","Geist Fallback",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+
+  --r-xl:44px;
+  --r-lg:28px;
+  --r-md:26px;
+
+  --shadow-soft:0 18px 40px -22px rgba(24,40,90,.28),0 4px 12px -6px rgba(24,40,90,.10);
+
+  --wrap:1200px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+*{margin:0}
+html{background:var(--night);scroll-behavior:smooth;scroll-padding-top:96px}
+body{
+  font-family:var(--body);font-size:17px;line-height:1.55;color:var(--ink);
+  background:var(--page);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden;
+}
+img,svg{display:block}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:12px}
+.wrap{width:min(var(--wrap),100% - 48px);margin-inline:auto}
+
+/* ---------- type ---------- */
+.h1,.h2,.h3{font-family:var(--display);font-weight:300;letter-spacing:-.035em;line-height:1.04;color:var(--ink)}
+.h1{font-size:clamp(46px,5.8vw,82px)}
+.h2{font-size:clamp(36px,4.6vw,58px)}
+.h3{font-family:var(--display);font-weight:400;font-size:clamp(23px,2vw,27px);letter-spacing:-.02em;line-height:1.2}
+.lede{color:var(--muted);font-size:clamp(17px,1.4vw,19px);line-height:1.6}
+
+/* ---------- buttons ---------- */
+.btn{
+  --h:52px;display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  height:var(--h);padding:0 26px;border-radius:999px;font-size:15px;font-weight:500;white-space:nowrap;
+  transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .25s;
+}
+.btn-dark{background:var(--ink);color:#fff;box-shadow:0 12px 26px -14px rgba(14,15,18,.7)}
+.btn-dark:hover{transform:translateY(-2px);box-shadow:0 18px 30px -14px rgba(14,15,18,.65)}
+.btn-dark:active{transform:translateY(0)}
+.btn svg{width:18px;height:18px}
+.btn-sm{--h:40px;padding:0 18px;font-size:14.5px}
+.btn-lg{--h:58px;padding:0 30px;font-size:16px}
+
+/* ============================================================
+   NAV
+   ============================================================ */
+.nav{
+  position:fixed;z-index:50;top:12px;left:50%;transform:translateX(-50%);
+  width:min(var(--wrap),100% - 24px);height:64px;padding:0 10px 0 24px;
+  display:flex;align-items:center;justify-content:space-between;border-radius:999px;
+  background:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.85);
+  backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);
+  transition:box-shadow .3s,background .3s;
+}
+.nav.scrolled{background:rgba(255,255,255,.86);box-shadow:0 14px 34px -22px rgba(24,40,90,.35)}
+.nav .logo{width:118px;height:auto;color:var(--ink)}
+@media (max-width:420px){.nav{padding-left:18px}.nav .logo{width:104px}}
+/* the button text is long: on phones it moves to the floating bar instead */
+@media (max-width:600px){.nav .btn{display:none}.nav{padding-right:18px}}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{
+  position:relative;min-height:100svh;display:grid;place-items:center;
+  padding:150px 0 120px;overflow:hidden;isolation:isolate;background:#fff;
+  border-radius:0 0 48px 48px;
+}
+.hero .dome{
+  position:absolute;z-index:-2;top:68%;left:50%;transform:translateX(-50%);
+  width:max(150%,1100px);aspect-ratio:1/.92;border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,#E2A200 0%,#F4B400 34%,#F8CC4A 54%,#FBE59C 72%,#FEF8E1 87%,#fff0 100%);
+}
+@media (max-width:600px){.hero .dome{top:auto;bottom:-1098px;width:1400px;height:1288px;aspect-ratio:auto}}
+.hero .grain{
+  position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.1;mix-blend-mode:soft-light;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+/* inner box matches the nav's, so the copy lines up with the logo */
+.hero-in{
+  position:relative;width:min(var(--wrap),100% - 24px);padding:0 10px 0 24px;
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,500px);gap:clamp(40px,5vw,80px);align-items:center;
+}
+.hero-copy{display:flex;flex-direction:column;align-items:flex-start}
+.spark-cluster{width:46px;height:46px;margin:0 0 30px -10px}
+.hero .h1 span{display:block}
+.hero .lede{max-width:540px;margin:28px 0 0}
+.hero-copy .btn{margin-top:40px}
+.hero-vis{display:grid;place-items:center}
+.hero-ill{width:100%;max-width:500px;height:auto;overflow:visible}
+@media (max-width:420px){.hero-in{padding-left:18px}}
+@media (max-width:980px){.hero-in{grid-template-columns:1fr;gap:56px}.hero-vis{justify-items:start}}
+.scroll-cue{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);color:var(--faint);animation:bob 2.4s ease-in-out infinite}
+.scroll-cue svg{width:22px;height:22px}
+@keyframes bob{50%{transform:translate(-50%,6px)}}
+
+/* hero illustration states */
+.b-mode .bg{fill:#F5F7FA;transition:fill .35s}
+.b-mode.on .bg{fill:var(--blue-tint)}
+.b-mode use{color:#9AA3B5;transition:color .35s}
+.b-mode.on use{color:var(--blue)}
+#b-pub{transition:fill .35s}
+
+/* ============================================================
+   WHAT YOU CAN DO
+   ============================================================ */
+.sec{padding:clamp(96px,12vw,170px) 0}
+.sec-head{max-width:920px;margin-inline:auto;text-align:center}
+.feats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px;margin-top:64px}
+.feat{grid-column:span 2;display:flex;flex-direction:column;border-radius:var(--r-md);background:var(--card);padding:14px 14px 30px;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.feat.big{grid-column:span 3}
+.feat:hover{transform:translateY(-4px);box-shadow:var(--shadow-soft)}
+.feat .vis{
+  position:relative;min-height:330px;border-radius:20px;overflow:hidden;
+  background:radial-gradient(80% 80% at 80% 10%,rgba(47,107,243,.22),transparent 70%),var(--spot);
+  display:grid;place-items:center;padding:22px;
+}
+.feat:nth-child(2) .vis,.feat:nth-child(4) .vis{background:radial-gradient(80% 80% at 18% 12%,rgba(47,107,243,.2),transparent 70%),radial-gradient(60% 60% at 92% 100%,rgba(244,180,0,.12),transparent 70%),var(--spot)}
+.feat .h3{margin:26px 16px 0}
+.ill{width:100%;max-width:340px;height:auto;overflow:visible}
+.feat.big .ill{max-width:380px}
+@media (max-width:980px){.feats{grid-template-columns:1fr;max-width:560px;margin-inline:auto}.feat,.feat.big{grid-column:auto}}
+
+/* formats */
+.fm-t .bg{stroke:#EEF1F6;stroke-width:1;transition:stroke .35s}
+.fm-t.on .bg{stroke:#9DB3E8;stroke-width:1.5}
+.fm-pg{fill:#D5DCE8;transition:fill .25s}
+.fm-pg.on{fill:var(--blue)}
+.fm-box rect{fill:#fff;stroke:#C9D1E0;stroke-width:1.5;transition:fill .25s,stroke .25s}
+.fm-box .tk{opacity:0;transition:opacity .25s}
+.fm-box.done rect{fill:var(--g-green);stroke:var(--g-green)}
+.fm-box.done .tk{opacity:1}
+
+/* teaching modes */
+.md-r{opacity:.5;transition:opacity .45s}
+.md-r.on{opacity:1}
+.md-r .bg{stroke:#EEF1F6;stroke-width:1;transition:stroke .45s}
+.md-r.on .bg{stroke:#9DB3E8;stroke-width:1.5}
+.md-r .ic{fill:#F5F7FA;transition:fill .45s}
+.md-r.on .ic{fill:var(--blue-tint)}
+.md-r .mi{color:#9AA3B5;transition:color .45s}
+.md-r.on .mi{color:var(--blue)}
+.md-cp{fill:#fff;stroke:#C9D1E0;stroke-width:2;transition:fill .25s,stroke .25s}
+.md-cp.done{fill:var(--g-green);stroke:var(--g-green)}
+.live-dot{transform-box:fill-box;transform-origin:center;animation:livedot 1.6s ease-in-out infinite}
+@keyframes livedot{50%{opacity:.35}}
+
+/* ============================================================
+   PRICE + CALL TO ACTION
+   ============================================================ */
+.price{position:relative;overflow:hidden;isolation:isolate;padding:clamp(110px,13vw,180px) 0 clamp(200px,22vw,300px);text-align:center}
+.price .dome{
+  position:absolute;z-index:-1;left:50%;bottom:-62vw;transform:translateX(-50%);width:130vw;height:100vw;border-radius:50%;
+  background:radial-gradient(closest-side,#1E4FEA 0%,#2F6BF3 34%,#4E9DF8 54%,#9CD6FB 72%,#E2F4FE 87%,rgba(255,255,255,0) 100%);
+}
+@media (min-width:1400px){.price .dome{bottom:-860px;width:1820px;height:1400px}}
+.price .h2{max-width:20ch;margin-inline:auto}
+.price .lede{max-width:640px;margin:22px auto 0}
+.price-vis{display:grid;place-items:center;margin-top:56px}
+.price-vis .ill{max-width:520px}
+.price .btn{margin-top:48px}
+.p-mode .bg{fill:#F5F7FA;transition:fill .35s}
+.p-mode.on .bg{fill:var(--blue-tint)}
+.p-mode use{color:#9AA3B5;transition:color .35s}
+.p-mode.on use{color:var(--blue)}
+
+/* ============================================================
+   FOOTER + FLOATING CTA
+   ============================================================ */
+.foot{position:relative;z-index:0;isolation:isolate;overflow:hidden;background:var(--night);color:#fff;padding-block:clamp(110px,16vh,170px) 92px}
+.fglow{position:absolute;z-index:-1;bottom:-22%;width:min(30vw,430px);aspect-ratio:1/1;border-radius:50%;background:var(--c);filter:blur(70px);opacity:.72;will-change:transform}
+.foot-top{display:grid;grid-template-columns:1fr;gap:clamp(48px,7vw,110px)}
+.foot-head{display:flex;flex-wrap:nowrap;justify-content:space-between;align-items:center;gap:20px 32px}
+.foot-line{flex:1 1 auto;min-width:0;font-family:var(--display);font-weight:300;font-size:clamp(28px,2.9vw,40px);letter-spacing:-.035em;line-height:1.05}
+.foot-social{flex:0 0 auto;display:flex;gap:10px;margin:0;padding:0;list-style:none}
+.foot-social a{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:999px;color:#fff;border:1px solid rgba(255,255,255,.22);transition:background .2s,border-color .2s}
+.foot-social a:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.45)}
+.foot-social svg{width:18px;height:18px}
+.foot-cols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px}
+.foot-cols h2{font:500 14px var(--body);color:#AEB4C4;letter-spacing:0;margin-bottom:14px}
+.foot-cols a{display:block;padding-block:6px;font-size:15px;transition:opacity .2s}
+.foot-cols a:hover{opacity:.7}
+.foot-logo{display:block;width:100%;height:auto;margin-top:clamp(70px,12vh,130px);overflow:visible}
+.foot-logo .sp{transform-box:fill-box;transform-origin:50% center}
+.foot-disclaimer{color:#B9BECC;max-width:820px;margin:26px 0 0;font-size:12.5px;line-height:1.6}
+.foot-legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;margin-top:30px;font-size:13.5px;color:#E2E5EE}
+.fl-links{display:flex;flex-wrap:wrap;gap:12px 20px}
+.fl-links a:hover{opacity:.7}
+@media (max-width:900px){
+  .foot-cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fglow{filter:blur(40px);width:34vw;bottom:-5%}
+}
+@media (max-width:600px){.foot-head{flex-wrap:wrap}}
+.dock{
+  position:fixed;z-index:40;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translate(-50%,160%);
+  display:flex;align-items:center;gap:12px;padding:7px 7px 7px 16px;border-radius:999px;
+  background:rgba(255,255,255,.86);border:1px solid rgba(255,255,255,.95);box-shadow:0 20px 44px -18px rgba(24,40,90,.5);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);transition:transform .5s var(--ease);
+}
+.dock.show{transform:translate(-50%,0)}
+.dock > svg{width:14px;height:14px;flex:none}
+
+/* ============================================================
+   REVEAL + MOTION
+   ============================================================ */
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
+.js .rv.d1{transition-delay:.08s}.js .rv.d2{transition-delay:.16s}.js .rv.d3{transition-delay:.24s}.js .rv.d4{transition-delay:.32s}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+  .js .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== shared SVG symbols ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <path id="cl-s" d="M16.67 -18.8C12.41 -19.41 8.92 -21.05 6.2 -23.7C3.48 -26.36 2.12 -29.66 2.12 -33.61C2.12 -36.32 2.93 -38.73 4.53 -40.86C6.13 -42.99 8.12 -44.68 10.5 -45.91C12.88 -47.14 15.22 -47.77 17.5 -47.77C23.43 -47.77 28.09 -45.33 31.48 -40.45L22.03 -33.61C21.41 -34.16 20.77 -34.62 20.09 -34.98C19.41 -35.36 18.64 -35.55 17.78 -35.55C16.91 -35.55 16.23 -35.31 15.73 -34.84C15.24 -34.38 15 -33.82 15 -33.14C15 -32.34 15.35 -31.7 16.06 -31.23C16.77 -30.77 18.08 -30.43 20 -30.19C24.32 -29.62 27.93 -28.16 30.83 -25.78C33.73 -23.41 35.19 -19.81 35.19 -15C35.19 -11.85 34.38 -9.08 32.77 -6.67C31.16 -4.27 29.02 -2.38 26.33 -1.02C23.65 .34 20.61 1.02 17.22 1.02C13.76 1.02 10.72 .41 8.09 -.78C5.48 -1.99 3.15 -3.73 1.11 -6.02L12.22 -14.08C13.52 -12.71 15.22 -12.03 17.31 -12.03C18.54 -12.03 19.43 -12.34 19.98 -12.95C20.55 -13.58 20.83 -14.32 20.83 -15.19C20.83 -16.11 20.5 -16.88 19.86 -17.5C19.21 -18.11 18.15 -18.55 16.67 -18.8Z"/>
+    <path id="spark" d="M12 1C12.6 7.4 16.6 11.4 23 12C16.6 12.6 12.6 16.6 12 23C11.4 16.6 7.4 12.6 1 12C7.4 11.4 11.4 7.4 12 1Z"/>
+  </defs>
+  <symbol id="classess-logo" viewBox="0 0 358 74">
+    <g transform="translate(-2 0)">
+      <g id="cl-word" fill="currentColor">
+        <path transform="translate(0.387 71.545)" d="M60.17 -30.45L74.7 -30.45C74.21 -26.02 72.95 -21.88 70.91 -18.05C68.88 -14.22 66.25 -10.88 63.05 -8C59.84 -5.13 56.2 -2.88 52.12 -1.25C48.05 .38 43.73 1.2 39.16 1.2C34.22 1.2 29.6 .28 25.31 -1.56C21.03 -3.41 17.27 -5.98 14.03 -9.25C10.79 -12.53 8.26 -16.31 6.44 -20.59C4.61 -24.88 3.7 -29.5 3.7 -34.44C3.7 -39.38 4.61 -44 6.44 -48.33C8.26 -52.65 10.79 -56.45 14.03 -59.72C17.27 -62.99 21.03 -65.55 25.31 -67.39C29.6 -69.24 34.19 -70.17 39.06 -70.17C45.49 -70.17 51.4 -68.64 56.8 -65.59C62.19 -62.54 66.44 -58.48 69.53 -53.42L58.33 -45.45C55.86 -49.16 52.94 -51.92 49.58 -53.73C46.21 -55.55 42.74 -56.47 39.16 -56.47C35.33 -56.47 31.85 -55.48 28.7 -53.5C25.55 -51.53 23.05 -48.88 21.2 -45.55C19.35 -42.21 18.42 -38.51 18.42 -34.44C18.42 -30.43 19.35 -26.75 21.2 -23.42C23.05 -20.09 25.55 -17.45 28.7 -15.5C31.85 -13.56 35.33 -12.59 39.16 -12.59C42.61 -12.59 45.8 -13.36 48.73 -14.91C51.67 -16.45 54.16 -18.56 56.19 -21.25C58.23 -23.94 59.55 -27 60.17 -30.45Z"/>
+        <path transform="translate(78.801 71.545)" d="M4.62 -68.97L17.78 -68.97L17.78 0L4.62 0Z"/>
+        <path transform="translate(101.205 71.545)" d="M37.03 -46.75L50.17 -46.75L50.17 0L37.03 0L37.03 -3.33C36.04 -1.97 34.44 -.91 32.22 -.14C30 .63 27.8 1.02 25.64 1.02C21.38 1.02 17.52 -.09 14.06 -2.31C10.61 -4.53 7.85 -7.48 5.78 -11.16C3.72 -14.83 2.69 -18.89 2.69 -23.33C2.69 -27.84 3.73 -31.94 5.83 -35.64C7.93 -39.35 10.72 -42.3 14.2 -44.48C17.69 -46.67 21.5 -47.77 25.64 -47.77C27.74 -47.77 29.92 -47.33 32.17 -46.47C34.42 -45.6 36.04 -44.62 37.03 -43.52ZM26.94 -12.03C30.02 -12.03 32.57 -13.08 34.58 -15.17C36.59 -17.27 37.59 -19.99 37.59 -23.33C37.59 -26.6 36.59 -29.3 34.58 -31.42C32.57 -33.55 30.02 -34.62 26.94 -34.62C23.91 -34.62 21.34 -33.55 19.2 -31.42C17.08 -29.3 16.02 -26.6 16.02 -23.33C16.02 -19.99 17.08 -17.27 19.2 -15.17C21.34 -13.08 23.91 -12.03 26.94 -12.03Z"/>
+        <use href="#cl-s" transform="translate(156.012 71.545)"/>
+        <use href="#cl-s" transform="translate(193.228 71.545)"/>
+        <path transform="translate(230.445 71.545)" d="M38.14 -16.75L48.61 -8.7C46.63 -5.74 43.75 -3.38 39.98 -1.62C36.22 .13 32.24 1.02 28.05 1.02C24.54 1.02 21.25 .38 18.19 -.88C15.13 -2.14 12.44 -3.91 10.09 -6.16C7.75 -8.41 5.93 -10.99 4.62 -13.92C3.33 -16.86 2.69 -19.99 2.69 -23.33C2.69 -27.84 3.78 -31.94 5.97 -35.64C8.16 -39.35 11.1 -42.3 14.77 -44.48C18.44 -46.67 22.5 -47.77 26.94 -47.77C30.82 -47.77 34.34 -46.99 37.48 -45.45C40.64 -43.91 43.33 -41.89 45.55 -39.39C47.77 -36.89 49.34 -34.19 50.27 -31.3L24.16 -12.59C24.78 -12.34 25.41 -12.19 26.06 -12.12C26.71 -12.06 27.37 -12.03 28.05 -12.03C30.02 -12.03 31.94 -12.4 33.78 -13.14C35.63 -13.88 37.09 -15.08 38.14 -16.75ZM16.02 -23.33C16.02 -22.1 16.14 -21.08 16.39 -20.28L33.42 -32.41C32.49 -33.08 31.49 -33.62 30.41 -34.02C29.33 -34.42 28.18 -34.62 26.94 -34.62C23.91 -34.62 21.34 -33.55 19.2 -31.42C17.08 -29.3 16.02 -26.6 16.02 -23.33Z"/>
+        <use href="#cl-s" transform="translate(283.400 71.545)"/>
+        <use href="#cl-s" transform="translate(320.617 71.545)"/>
+        <path d="M352.28 17.04C352.91 17.04 353.32 16.7 353.32 16.07C353.32 15.44 352.91 15.14 352.27 15.14L351.27 15.14L351.27 17.04ZM350.38 14.33L352.32 14.33C353.48 14.33 354.22 14.95 354.22 16.05C354.22 16.89 353.76 17.41 353.1 17.64L354.37 19.73L353.33 19.73L352.19 17.83L351.27 17.83L351.27 19.73L350.38 19.73Z"/>
+        <path d="M352.2 12.51C351.59 12.51 351 12.63 350.44 12.87C349.91 13.09 349.42 13.42 349.01 13.84C348.59 14.25 348.27 14.73 348.04 15.27C347.8 15.83 347.68 16.42 347.68 17.03C347.68 17.64 347.8 18.23 348.04 18.79C348.27 19.33 348.59 19.81 349.01 20.23C349.42 20.64 349.91 20.96 350.44 21.2C351 21.43 351.59 21.55 352.2 21.55C352.81 21.55 353.4 21.43 353.96 21.2C354.5 20.96 354.98 20.64 355.39 20.23C355.81 19.81 356.14 19.33 356.36 18.79C356.6 18.23 356.72 17.64 356.72 17.03C356.72 16.42 356.6 15.83 356.36 15.27C356.14 14.73 355.81 14.25 355.39 13.84C354.98 13.42 354.5 13.09 353.96 12.87C353.4 12.63 352.81 12.51 352.2 12.51ZM352.2 22.48C351.46 22.48 350.75 22.34 350.08 22.05C349.43 21.78 348.84 21.39 348.34 20.89C347.84 20.39 347.45 19.8 347.18 19.15C346.89 18.48 346.75 17.77 346.75 17.03C346.75 16.29 346.89 15.58 347.18 14.91C347.45 14.26 347.84 13.68 348.34 13.18C348.84 12.67 349.43 12.28 350.08 12C350.75 11.72 351.46 11.58 352.2 11.58C352.94 11.58 353.65 11.72 354.32 12C354.97 12.28 355.56 12.67 356.06 13.18C356.56 13.68 356.95 14.26 357.23 14.91C357.51 15.58 357.66 16.29 357.66 17.03C357.66 17.77 357.51 18.48 357.23 19.15C356.95 19.8 356.56 20.39 356.06 20.89C355.56 21.39 354.97 21.78 354.32 22.05C353.65 22.34 352.94 22.48 352.2 22.48Z"/>
+      </g>
+      <path id="cl-sp0" fill="#0F9D58" d="M68.48 21.56C68.51 21.86 68.64 22.12 68.85 22.34C69.07 22.56 69.33 22.69 69.64 22.72C70 22.76 70.46 22.79 71.05 22.79C70.46 22.79 70 22.81 69.64 22.85C69.33 22.88 69.07 23.01 68.85 23.23C68.64 23.45 68.51 23.71 68.48 24.02C68.44 24.37 68.41 24.83 68.41 25.43C68.41 24.83 68.39 24.37 68.35 24.02C68.31 23.71 68.19 23.45 67.97 23.23C67.75 23.01 67.49 22.88 67.18 22.85C66.82 22.81 66.36 22.79 65.77 22.79C66.36 22.79 66.82 22.76 67.18 22.72C67.49 22.69 67.75 22.56 67.97 22.34C68.19 22.12 68.31 21.86 68.35 21.56C68.39 21.2 68.41 20.74 68.41 20.14C68.41 20.74 68.44 21.2 68.48 21.56Z"/>
+      <path id="cl-sp1" fill="#DB4437" d="M65.54 27.82C65.57 28.07 65.64 28.32 65.75 28.54C65.86 28.77 66 28.98 66.18 29.15C66.36 29.33 66.56 29.48 66.79 29.59C67.02 29.7 67.26 29.77 67.51 29.79C68.11 29.86 68.89 29.9 69.9 29.9C68.89 29.9 68.11 29.95 67.51 30.01C67.26 30.04 67.02 30.11 66.79 30.21C66.56 30.32 66.36 30.47 66.18 30.65C66 30.82 65.86 31.03 65.75 31.26C65.64 31.48 65.57 31.73 65.54 31.98C65.48 32.58 65.43 33.36 65.43 34.37C65.43 33.36 65.39 32.58 65.32 31.98C65.3 31.73 65.23 31.48 65.12 31.26C65.01 31.03 64.87 30.82 64.69 30.65C64.51 30.47 64.3 30.32 64.07 30.21C63.85 30.11 63.61 30.04 63.36 30.01C62.75 29.95 61.97 29.9 60.97 29.9C61.97 29.9 62.75 29.86 63.36 29.79C63.61 29.77 63.85 29.7 64.07 29.59C64.3 29.48 64.51 29.33 64.69 29.15C64.87 28.98 65.01 28.77 65.12 28.54C65.23 28.32 65.3 28.07 65.32 27.82C65.39 27.22 65.43 26.44 65.43 25.43C65.43 26.44 65.48 27.22 65.54 27.82Z"/>
+      <path id="cl-sp2" fill="#F4B400" d="M72.05 25.96C72.1 26.37 72.27 26.72 72.56 27.02C72.85 27.31 73.2 27.48 73.62 27.52C74.1 27.57 74.72 27.61 75.52 27.61C74.72 27.61 74.1 27.64 73.62 27.7C73.2 27.74 72.85 27.91 72.56 28.2C72.27 28.5 72.1 28.85 72.05 29.26C72 29.74 71.96 30.36 71.96 31.16C71.96 30.36 71.93 29.74 71.88 29.26C71.84 28.85 71.66 28.5 71.37 28.2C71.08 27.91 70.73 27.74 70.32 27.7C69.84 27.64 69.21 27.61 68.41 27.61C69.21 27.61 69.84 27.57 70.32 27.52C70.73 27.48 71.08 27.31 71.37 27.02C71.66 26.72 71.84 26.37 71.88 25.96C71.93 25.48 71.96 24.86 71.96 24.05C71.96 24.86 72 25.48 72.05 25.96Z"/>
+      <path id="cl-sp3" fill="#4285F4" d="M70.04 32.91C70.08 33.23 70.16 33.53 70.3 33.82C70.44 34.11 70.62 34.36 70.85 34.59C71.07 34.81 71.33 34.99 71.61 35.13C71.9 35.27 72.2 35.35 72.52 35.39C73.28 35.47 74.26 35.52 75.53 35.52C74.26 35.52 73.28 35.58 72.52 35.66C72.2 35.7 71.9 35.78 71.61 35.92C71.33 36.06 71.07 36.24 70.85 36.46C70.62 36.69 70.44 36.95 70.3 37.23C70.16 37.52 70.08 37.82 70.04 38.14C69.96 38.9 69.91 39.88 69.91 41.14C69.91 39.88 69.85 38.9 69.77 38.14C69.73 37.82 69.65 37.52 69.51 37.23C69.38 36.95 69.19 36.69 68.97 36.46C68.74 36.24 68.48 36.06 68.2 35.92C67.91 35.78 67.61 35.7 67.29 35.66C66.54 35.58 65.55 35.52 64.29 35.52C65.55 35.52 66.54 35.47 67.29 35.39C67.61 35.35 67.91 35.27 68.2 35.13C68.48 34.99 68.74 34.81 68.97 34.59C69.19 34.36 69.38 34.11 69.51 33.82C69.65 33.53 69.73 33.23 69.77 32.91C69.85 32.15 69.91 31.17 69.91 29.91C69.91 31.17 69.96 32.15 70.04 32.91Z"/>
+    </g>
+  </symbol>
+
+  <symbol id="vidya" viewBox="0 0 24 24">
+    <use href="#spark" fill="#4285F4" transform="translate(5 5) scale(.58)"/>
+    <use href="#spark" fill="#0F9D58" transform="translate(1.5 2) scale(.26)"/>
+    <use href="#spark" fill="#F4B400" transform="translate(16 3) scale(.24)"/>
+    <use href="#spark" fill="#DB4437" transform="translate(15.5 15.5) scale(.26)"/>
+  </symbol>
+  <filter id="sh" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#18285A" flood-opacity=".16"/></filter>
+  <!-- teaching modes: self-paced, live, one-to-one -->
+  <symbol id="m-self" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 8.5v7l6-3.5z" fill="currentColor"/></symbol>
+  <symbol id="m-live" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.6" fill="currentColor"/><path d="M8.2 8.2a5.4 5.4 0 0 0 0 7.6M15.8 8.2a5.4 5.4 0 0 1 0 7.6M5.3 5.3a9.5 9.5 0 0 0 0 13.4M18.7 5.3a9.5 9.5 0 0 1 0 13.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="m-one" viewBox="0 0 24 24"><circle cx="7.5" cy="8.5" r="3" fill="currentColor"/><circle cx="16.5" cy="8.5" r="3" fill="currentColor"/><path d="M2 19.5c.5-3.3 2.6-5.2 5.5-5.2s5 1.9 5.5 5.2zM11 19.5c.5-3.3 2.6-5.2 5.5-5.2s5 1.9 5.5 5.2z" fill="currentColor"/></symbol>
+  <!-- formats: slides, video, worksheet, flashcards -->
+  <symbol id="f-slide" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 16.5v3.5M8 20h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="f-video" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9v6l5-3z" fill="currentColor"/></symbol>
+  <symbol id="f-sheet" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 12h7M9 16h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="f-card" viewBox="0 0 24 24"><rect x="3" y="8" width="14" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 4.5h11a3 3 0 0 1 3 3V16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="9" r="4.2" fill="#fff"/><path d="M4.5 21c.9-4.2 3.8-6.3 7.5-6.3s6.6 2.1 7.5 6.3z" fill="#fff"/></symbol>
+  <linearGradient id="g-teach" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9D8FB"/><stop offset="1" stop-color="#7EA4F6"/></linearGradient>
+  <linearGradient id="g-learn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#BFE8D0"/><stop offset="1" stop-color="#5DBB8A"/></linearGradient>
+</svg>
+
+<!-- ===================== NAV ===================== -->
+<header class="nav" id="nav">
+  <a href="#top" aria-label="Classess"><svg class="logo" viewBox="0 0 358 74" aria-hidden="true"><use href="#classess-logo"/></svg></a>
+  <a class="btn btn-dark btn-sm cta" href="https://www.classess.com/auth/signup">Create your educator account</a>
+</header>
+
+<main>
+
+<!-- ===================== HERO: positioning + promise ===================== -->
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="dome" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
+  <div class="hero-in">
+    <div class="hero-copy">
+      <svg class="spark-cluster rv" viewBox="0 0 46 46" aria-hidden="true">
+        <use href="#spark" fill="#2F6BF3" transform="translate(9 12) scale(1.15)"/>
+        <use href="#spark" fill="#9DB3E8" transform="translate(25 2) scale(.34)"/>
+        <use href="#spark" fill="#C4D1F0" transform="translate(33 9) scale(.24)"/>
+      </svg>
+      <h1 class="h1 rv d1" id="hero-title"><span>Your teaching.</span> <span>Your terms.</span></h1>
+      <p class="lede rv d2">Create courses with AI, review every lesson before publishing, and teach through self-paced courses, live batches or one-to-one sessions.</p>
+      <a class="btn btn-dark btn-lg rv d3 cta" href="https://www.classess.com/auth/signup">Create your educator account
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+
+    <!-- create with AI → review every lesson → publish → teach your way -->
+    <div class="hero-vis rv d2" aria-hidden="true">
+      <svg class="hero-ill" id="build" viewBox="0 0 460 400">
+        <rect x="10" y="10" width="440" height="380" rx="26" fill="#fff" filter="url(#sh)"/>
+        <g id="b-all">
+          <circle cx="46" cy="48" r="18" fill="#fff" stroke="#EEF1F6"/>
+          <use href="#vidya" x="34" y="36" width="24" height="24"/>
+          <rect x="74" y="32" width="356" height="32" rx="16" fill="#F5F7FA"/>
+          <rect id="b-type" x="92" y="44.5" width="0" height="7" rx="3.5" fill="#9DB3E8"/>
+          <g id="b-gen"><circle cx="390" cy="48" r="3" fill="#2F6BF3"/><circle cx="401" cy="48" r="3" fill="#2F6BF3"/><circle cx="412" cy="48" r="3" fill="#2F6BF3"/></g>
+
+          <g class="b-row" transform="translate(0 84)">
+            <rect x="30" width="400" height="46" rx="14" fill="#F7F9FC" stroke="#EEF1F6"/>
+            <rect x="42" y="9" width="28" height="28" rx="8" fill="#E6EFFE"/><use href="#f-slide" x="48" y="15" width="16" height="16" color="#2F6BF3"/>
+            <rect class="b-l1" x="84" y="13" width="170" height="7" rx="3.5" fill="#CFD7E6"/><rect x="84" y="27" width="96" height="6" rx="3" fill="#E2E7F0"/>
+            <circle class="b-st" cx="406" cy="23" r="11" fill="#fff" stroke="#C9D1E0" stroke-width="1.6" stroke-dasharray="3 3"/>
+            <g class="b-ok" opacity="0"><circle cx="406" cy="23" r="11" fill="#0F9D58"/><path d="M401 23l3.2 3.2 5.8-6.2" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+          </g>
+          <g class="b-row" transform="translate(0 140)">
+            <rect x="30" width="400" height="46" rx="14" fill="#F7F9FC" stroke="#EEF1F6"/>
+            <rect x="42" y="9" width="28" height="28" rx="8" fill="#FDECEA"/><use href="#f-video" x="48" y="15" width="16" height="16" color="#DB4437"/>
+            <rect class="b-l1" x="84" y="13" width="140" height="7" rx="3.5" fill="#CFD7E6"/><rect x="84" y="27" width="120" height="6" rx="3" fill="#E2E7F0"/>
+            <circle class="b-st" cx="406" cy="23" r="11" fill="#fff" stroke="#C9D1E0" stroke-width="1.6" stroke-dasharray="3 3"/>
+            <g class="b-ok" opacity="0"><circle cx="406" cy="23" r="11" fill="#0F9D58"/><path d="M401 23l3.2 3.2 5.8-6.2" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+          </g>
+          <g class="b-row" transform="translate(0 196)">
+            <rect x="30" width="400" height="46" rx="14" fill="#F7F9FC" stroke="#EEF1F6"/>
+            <rect x="42" y="9" width="28" height="28" rx="8" fill="#E9F7EF"/><use href="#f-sheet" x="48" y="15" width="16" height="16" color="#0F9D58"/>
+            <rect class="b-l1" x="84" y="13" width="190" height="7" rx="3.5" fill="#CFD7E6"/><rect x="84" y="27" width="80" height="6" rx="3" fill="#E2E7F0"/>
+            <circle class="b-st" cx="406" cy="23" r="11" fill="#fff" stroke="#C9D1E0" stroke-width="1.6" stroke-dasharray="3 3"/>
+            <g class="b-ok" opacity="0"><circle cx="406" cy="23" r="11" fill="#0F9D58"/><path d="M401 23l3.2 3.2 5.8-6.2" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+          </g>
+          <g class="b-row" transform="translate(0 252)">
+            <rect x="30" width="400" height="46" rx="14" fill="#F7F9FC" stroke="#EEF1F6"/>
+            <rect x="42" y="9" width="28" height="28" rx="8" fill="#FEF5DC"/><use href="#f-card" x="48" y="15" width="16" height="16" color="#E2A200"/>
+            <rect class="b-l1" x="84" y="13" width="120" height="7" rx="3.5" fill="#CFD7E6"/><rect x="84" y="27" width="104" height="6" rx="3" fill="#E2E7F0"/>
+            <circle class="b-st" cx="406" cy="23" r="11" fill="#fff" stroke="#C9D1E0" stroke-width="1.6" stroke-dasharray="3 3"/>
+            <g class="b-ok" opacity="0"><circle cx="406" cy="23" r="11" fill="#0F9D58"/><path d="M401 23l3.2 3.2 5.8-6.2" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+          </g>
+          <!-- the educator edits a lesson before approving it -->
+          <g id="b-pen" opacity="0"><path d="M0 0l3-9 13-13 6 6-13 13z" fill="#2F6BF3"/><path d="M0 0l3-9 6 6z" fill="#0E0F12"/></g>
+
+          <path d="M30 318H430" stroke="#EEF1F6"/>
+          <g class="b-mode"><circle class="bg" cx="52" cy="354" r="20"/><use href="#m-self" x="42" y="344" width="20" height="20"/></g>
+          <g class="b-mode"><circle class="bg" cx="100" cy="354" r="20"/><use href="#m-live" x="90" y="344" width="20" height="20"/></g>
+          <g class="b-mode"><circle class="bg" cx="148" cy="354" r="20"/><use href="#m-one" x="138" y="344" width="20" height="20"/></g>
+          <rect id="b-pub" x="300" y="334" width="130" height="40" rx="20" fill="#C9D1E0"/>
+          <g id="b-publbl"><rect x="324" y="350.5" width="54" height="7" rx="3.5" fill="rgba(255,255,255,.8)"/><path d="M390 354h14M399 349l5 5-5 5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+          <path id="b-pubok" d="M357 354l5.5 5.5 10.5-11" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0"/>
+        </g>
+        <circle id="b-click" r="4" fill="none" stroke="#2F6BF3" stroke-width="2" opacity="0"/>
+        <path id="b-cur" d="M0 0V17l4.5-4 3 7 3-1.3-2.9-6.7H13z" fill="#0E0F12" stroke="#fff" stroke-width="1.3" stroke-linejoin="round" opacity="0"/>
+      </svg>
+    </div>
+  </div>
+  <a class="scroll-cue" href="#features" aria-label="Scroll">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+  </a>
+</section>
+
+<!-- ===================== PROOF ===================== -->
+<section class="sec" id="features" aria-labelledby="feat-title">
+  <div class="wrap">
+    <header class="sec-head rv">
+      <h2 class="h2" id="feat-title">See what you can do on Classess.</h2>
+    </header>
+
+    <div class="feats">
+      <!-- 1 · course outlines with Vidya -->
+      <article class="feat big rv">
+        <div class="vis" aria-hidden="true">
+          <svg class="ill" id="outline" viewBox="0 0 340 300">
+            <circle cx="40" cy="40" r="18" fill="#fff" filter="url(#sh)"/>
+            <use href="#vidya" x="28" y="28" width="24" height="24"/>
+            <rect x="68" y="24" width="190" height="32" rx="14" fill="#fff" filter="url(#sh)"/>
+            <rect x="84" y="36.5" width="96" height="7" rx="3.5" fill="#CFD7E6"/>
+            <g id="o-gen"><circle cx="208" cy="40" r="3" fill="#2F6BF3"/><circle cx="220" cy="40" r="3" fill="#2F6BF3"/><circle cx="232" cy="40" r="3" fill="#2F6BF3"/></g>
+            <rect x="20" y="74" width="300" height="208" rx="18" fill="#fff" filter="url(#sh)"/>
+            <g id="o-body">
+              <path d="M48 100V220" stroke="#E2E7F0" stroke-width="2"/>
+              <g class="o-it" data-x="206" data-y="100"><circle cx="48" cy="100" r="7" fill="#2F6BF3"/><rect x="64" y="95.5" width="130" height="9" rx="4.5" fill="#CFD7E6"/></g>
+              <g class="o-it" data-x="198" data-y="120"><circle cx="70" cy="120" r="3.5" fill="#9DB3E8"/><rect x="82" y="117" width="104" height="6" rx="3" fill="#E2E7F0"/></g>
+              <g class="o-it" data-x="174" data-y="138"><circle cx="70" cy="138" r="3.5" fill="#9DB3E8"/><rect x="82" y="135" width="80" height="6" rx="3" fill="#E2E7F0"/></g>
+              <g class="o-it" data-x="226" data-y="160"><circle cx="48" cy="160" r="7" fill="#0F9D58"/><rect x="64" y="155.5" width="150" height="9" rx="4.5" fill="#CFD7E6"/></g>
+              <g class="o-it" data-x="186" data-y="180"><circle cx="70" cy="180" r="3.5" fill="#9DB3E8"/><rect x="82" y="177" width="92" height="6" rx="3" fill="#E2E7F0"/></g>
+              <g class="o-it" data-x="204" data-y="198"><circle cx="70" cy="198" r="3.5" fill="#9DB3E8"/><rect x="82" y="195" width="110" height="6" rx="3" fill="#E2E7F0"/></g>
+              <g class="o-it" data-x="192" data-y="220"><circle cx="48" cy="220" r="7" fill="#F4B400"/><rect x="64" y="215.5" width="116" height="9" rx="4.5" fill="#CFD7E6"/></g>
+              <g class="o-it" data-x="190" data-y="240"><circle cx="70" cy="240" r="3.5" fill="#9DB3E8"/><rect x="82" y="237" width="96" height="6" rx="3" fill="#E2E7F0"/></g>
+              <g class="o-it" data-x="164" data-y="258"><circle cx="70" cy="258" r="3.5" fill="#9DB3E8"/><rect x="82" y="255" width="70" height="6" rx="3" fill="#E2E7F0"/></g>
+            </g>
+            <g id="o-spark"><use href="#spark" fill="#F4B400" transform="translate(-7 -7) scale(.58)"/></g>
+          </svg>
+        </div>
+        <h3 class="h3">Course outlines with Vidya, your AI assistant</h3>
+      </article>
+
+      <!-- 2 · structured chapter blueprints -->
+      <article class="feat big rv d1">
+        <div class="vis" aria-hidden="true">
+          <svg class="ill" id="blueprint" viewBox="0 0 340 300">
+            <defs><pattern id="bp-grid" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="rgba(47,107,243,.12)"/></pattern></defs>
+            <rect x="20" y="20" width="300" height="266" rx="20" fill="#fff" filter="url(#sh)"/>
+            <rect x="20" y="20" width="300" height="266" rx="20" fill="url(#bp-grid)"/>
+            <rect x="36" y="38" width="150" height="12" rx="6" fill="#2F6BF3"/>
+            <rect x="36" y="58" width="96" height="7" rx="3.5" fill="#9DB3E8"/>
+            <circle cx="290" cy="50" r="16" fill="#fff" filter="url(#sh)"/><use href="#vidya" x="279" y="39" width="22" height="22"/>
+            <g fill="rgba(242,246,254,.7)" stroke="#9DB3E8" stroke-dasharray="4 4">
+              <rect x="36" y="84" width="76" height="52" rx="12"/><rect x="36" y="146" width="76" height="52" rx="12"/><rect x="36" y="208" width="76" height="52" rx="12"/>
+              <rect x="132" y="84" width="76" height="52" rx="12"/><rect x="132" y="146" width="76" height="52" rx="12"/><rect x="132" y="208" width="76" height="52" rx="12"/>
+              <rect x="228" y="84" width="76" height="52" rx="12"/><rect x="228" y="146" width="76" height="52" rx="12"/><rect x="228" y="208" width="76" height="52" rx="12"/>
+            </g>
+            <g id="bp-body"></g>
+          </svg>
+        </div>
+        <h3 class="h3">Structured chapter blueprints</h3>
+      </article>
+
+      <!-- 3 · slides, videos, worksheets and flashcards -->
+      <article class="feat rv">
+        <div class="vis" aria-hidden="true">
+          <svg class="ill" id="formats" viewBox="0 0 340 300">
+            <g class="fm-t" transform="translate(24 24)">
+              <rect class="bg" width="140" height="120" rx="18" fill="#fff" filter="url(#sh)"/>
+              <rect x="12" y="12" width="116" height="66" rx="8" fill="#F5F7FA"/>
+              <rect x="22" y="22" width="46" height="6" rx="3" fill="#2F6BF3"/>
+              <rect class="fm-bar" x="22" y="50" width="10" height="22" rx="2" fill="#9DB3E8"/>
+              <rect class="fm-bar" x="36" y="38" width="10" height="34" rx="2" fill="#2F6BF3"/>
+              <rect class="fm-bar" x="50" y="56" width="10" height="16" rx="2" fill="#9DB3E8"/>
+              <rect x="74" y="38" width="44" height="5" rx="2.5" fill="#CFD7E6"/><rect x="74" y="50" width="34" height="5" rx="2.5" fill="#E2E7F0"/><rect x="74" y="62" width="40" height="5" rx="2.5" fill="#E2E7F0"/>
+              <circle class="fm-pg on" cx="56" cy="98" r="3.5"/><circle class="fm-pg" cx="70" cy="98" r="3.5"/><circle class="fm-pg" cx="84" cy="98" r="3.5"/>
+            </g>
+            <g class="fm-t" transform="translate(176 24)">
+              <rect class="bg" width="140" height="120" rx="18" fill="#fff" filter="url(#sh)"/>
+              <rect x="12" y="12" width="116" height="66" rx="8" fill="#0E0F12"/>
+              <circle cx="70" cy="45" r="14" fill="rgba(255,255,255,.92)"/>
+              <path d="M66 39v12l10-6z" fill="#0E0F12"/>
+              <rect x="12" y="95" width="116" height="5" rx="2.5" fill="#E2E7F0"/>
+              <rect id="fm-prog" x="12" y="95" width="40" height="5" rx="2.5" fill="#DB4437"/>
+            </g>
+            <g class="fm-t" transform="translate(24 156)">
+              <rect class="bg" width="140" height="120" rx="18" fill="#fff" filter="url(#sh)"/>
+              <g class="fm-box done"><rect x="14" y="18" width="16" height="16" rx="4"/><path class="tk" d="M18 26l3 3 5-5.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+              <rect x="40" y="20" width="76" height="6" rx="3" fill="#CFD7E6"/><rect x="40" y="30" width="52" height="5" rx="2.5" fill="#E2E7F0"/>
+              <g class="fm-box done"><rect x="14" y="52" width="16" height="16" rx="4"/><path class="tk" d="M18 60l3 3 5-5.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+              <rect x="40" y="54" width="64" height="6" rx="3" fill="#CFD7E6"/><rect x="40" y="64" width="70" height="5" rx="2.5" fill="#E2E7F0"/>
+              <g class="fm-box done"><rect x="14" y="86" width="16" height="16" rx="4"/><path class="tk" d="M18 94l3 3 5-5.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+              <rect x="40" y="88" width="72" height="6" rx="3" fill="#CFD7E6"/><rect x="40" y="98" width="44" height="5" rx="2.5" fill="#E2E7F0"/>
+            </g>
+            <g class="fm-t" transform="translate(176 156)">
+              <rect class="bg" width="140" height="120" rx="18" fill="#fff" filter="url(#sh)"/>
+              <rect x="32" y="30" width="88" height="62" rx="12" fill="#F5F7FA" stroke="#E6EAF1"/>
+              <g id="fm-card" transform="translate(66 56)">
+                <g id="fm-front"><rect x="-44" y="-31" width="88" height="62" rx="12" fill="#E6EFFE" stroke="#C9D8FB"/><use href="#spark" fill="#2F6BF3" transform="translate(-11 -11) scale(.92)"/></g>
+                <g id="fm-back" opacity="0"><rect x="-44" y="-31" width="88" height="62" rx="12" fill="#fff" stroke="#E6EAF1"/><rect x="-30" y="-14" width="60" height="6" rx="3" fill="#CFD7E6"/><rect x="-30" y="-2" width="44" height="5" rx="2.5" fill="#E2E7F0"/><rect x="-30" y="8" width="52" height="5" rx="2.5" fill="#E2E7F0"/></g>
+              </g>
+              <rect x="28" y="100" width="38" height="10" rx="5" fill="#FDECEA"/><rect x="74" y="100" width="38" height="10" rx="5" fill="#E9F7EF"/>
+            </g>
+          </svg>
+        </div>
+        <h3 class="h3">Slides, videos, worksheets and flashcards</h3>
+      </article>
+
+      <!-- 4 · self-paced, live and one-to-one -->
+      <article class="feat rv d1">
+        <div class="vis" aria-hidden="true">
+          <svg class="ill" id="modes" viewBox="0 0 340 300">
+            <g class="md-r on" transform="translate(24 18)">
+              <rect class="bg" width="292" height="76" rx="18" fill="#fff" filter="url(#sh)"/>
+              <rect class="ic" x="14" y="18" width="40" height="40" rx="12"/><use class="mi" href="#m-self" x="24" y="28" width="20" height="20"/>
+              <rect x="74" y="36" width="194" height="4" rx="2" fill="#E2E7F0"/>
+              <rect id="md-pf" x="74" y="36" width="0" height="4" rx="2" fill="#2F6BF3"/>
+              <circle class="md-cp" cx="110" cy="38" r="6"/><circle class="md-cp" cx="160" cy="38" r="6"/><circle class="md-cp" cx="210" cy="38" r="6"/><circle class="md-cp" cx="260" cy="38" r="6"/>
+              <g id="md-dot" transform="translate(74 38)"><circle r="11" fill="rgba(47,107,243,.18)"/><circle r="6.5" fill="#2F6BF3" stroke="#fff" stroke-width="2"/></g>
+            </g>
+            <g class="md-r" transform="translate(24 112)">
+              <rect class="bg" width="292" height="76" rx="18" fill="#fff" filter="url(#sh)"/>
+              <rect class="ic" x="14" y="18" width="40" height="40" rx="12"/><use class="mi" href="#m-live" x="24" y="28" width="20" height="20"/>
+              <circle cx="90" cy="38" r="16" fill="url(#g-teach)"/><use href="#person" x="78" y="26" width="24" height="24"/>
+              <rect class="md-sb" x="112" y="34" width="3" height="8" rx="1.5" fill="#2F6BF3"/><rect class="md-sb" x="117" y="34" width="3" height="8" rx="1.5" fill="#2F6BF3"/><rect class="md-sb" x="122" y="34" width="3" height="8" rx="1.5" fill="#2F6BF3"/>
+              <g class="md-st"><circle cx="154" cy="38" r="11" fill="#9DB3E8"/><use href="#person" x="146" y="30" width="16" height="16"/></g>
+              <g class="md-st"><circle cx="180" cy="38" r="11" fill="#7CCBA0"/><use href="#person" x="172" y="30" width="16" height="16"/></g>
+              <g class="md-st"><circle cx="206" cy="38" r="11" fill="#F8CC4A"/><use href="#person" x="198" y="30" width="16" height="16"/></g>
+              <g class="md-st"><circle cx="232" cy="38" r="11" fill="#F0A59C"/><use href="#person" x="224" y="30" width="16" height="16"/></g>
+              <circle class="live-dot" cx="268" cy="22" r="5" fill="#DB4437"/>
+            </g>
+            <g class="md-r" transform="translate(24 206)">
+              <rect class="bg" width="292" height="76" rx="18" fill="#fff" filter="url(#sh)"/>
+              <rect class="ic" x="14" y="18" width="40" height="40" rx="12"/><use class="mi" href="#m-one" x="24" y="28" width="20" height="20"/>
+              <path d="M112 38H234" stroke="#C9D1E0" stroke-width="2" stroke-dasharray="3 5"/>
+              <circle id="md-ha" cx="90" cy="38" r="16" fill="none" stroke="#2F6BF3" stroke-width="2" opacity="0"/>
+              <circle id="md-hb" cx="256" cy="38" r="16" fill="none" stroke="#0F9D58" stroke-width="2" opacity="0"/>
+              <circle cx="90" cy="38" r="16" fill="url(#g-teach)"/><use href="#person" x="78" y="26" width="24" height="24"/>
+              <circle cx="256" cy="38" r="16" fill="url(#g-learn)"/><use href="#person" x="244" y="26" width="24" height="24"/>
+              <circle id="md-od" cx="112" cy="38" r="5" fill="#2F6BF3"/>
+            </g>
+          </svg>
+        </div>
+        <h3 class="h3">Self-paced, live and one-to-one teaching</h3>
+      </article>
+
+      <!-- 5 · AI learning support with Digital Mind -->
+      <article class="feat rv d2">
+        <div class="vis" aria-hidden="true">
+          <svg class="ill" id="mind" viewBox="0 0 340 300">
+            <defs><radialGradient id="mn-g"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#EEF3FE"/><stop offset="1" stop-color="#C9D8FB"/></radialGradient></defs>
+            <g id="mn-body">
+              <g id="mn-net"></g>
+              <circle id="mn-halo" cx="170" cy="118" r="44" fill="rgba(47,107,243,.14)"/>
+              <circle cx="170" cy="118" r="40" fill="url(#mn-g)" stroke="#fff" stroke-width="2" filter="url(#sh)"/>
+              <use href="#vidya" x="148" y="96" width="44" height="44"/>
+              <g id="mn-q"><rect x="20" y="228" width="140" height="50" rx="18" fill="#0E0F12"/><rect x="38" y="245" width="92" height="6" rx="3" fill="rgba(255,255,255,.45)"/><rect x="38" y="258" width="60" height="6" rx="3" fill="rgba(255,255,255,.3)"/></g>
+              <g id="mn-a"><rect x="180" y="228" width="140" height="50" rx="18" fill="#fff" filter="url(#sh)"/><rect class="mn-al" x="198" y="245" width="0" height="6" rx="3" fill="#CFD7E6"/><rect class="mn-al" x="198" y="258" width="0" height="6" rx="3" fill="#E2E7F0"/></g>
+              <circle id="mn-dq" r="4.5" fill="#F4B400" opacity="0"/>
+              <circle id="mn-da" r="4.5" fill="#2F6BF3" opacity="0"/>
+            </g>
+          </svg>
+        </div>
+        <h3 class="h3">AI learning support with Digital Mind</h3>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PRICE + BUTTON ===================== -->
+<section class="price" id="pricing" aria-labelledby="price-title">
+  <div class="dome" aria-hidden="true"></div>
+  <div class="wrap">
+    <h2 class="h2 rv" id="price-title">Set your own prices. No platform fee on your courses.</h2>
+    <p class="lede rv d1">You decide what to charge for your courses. Live batches and one-to-one sessions have a separate fee, added to the student's payment.</p>
+
+    <!-- educator sets the price → student pays it (+ a separate fee for live / one-to-one) → educator gets the full course price -->
+    <div class="price-vis rv d2" aria-hidden="true">
+      <svg class="ill" id="price" viewBox="0 0 460 360">
+        <rect x="10" y="10" width="300" height="118" rx="22" fill="#fff" filter="url(#sh)"/>
+        <circle cx="46" cy="48" r="18" fill="url(#g-teach)"/><use href="#person" x="33" y="35" width="26" height="26"/>
+        <rect x="74" y="40" width="96" height="8" rx="4" fill="#CFD7E6"/><rect x="74" y="54" width="60" height="6" rx="3" fill="#E2E7F0"/>
+        <rect x="34" y="92" width="252" height="8" rx="4" fill="#E2E7F0"/>
+        <rect id="p-fill" x="34" y="92" width="86" height="8" rx="4" fill="#2F6BF3"/>
+        <circle id="p-knob" cx="120" cy="96" r="12" fill="#fff" stroke="#2F6BF3" stroke-width="3" filter="url(#sh)"/>
+
+        <rect x="150" y="150" width="300" height="100" rx="22" fill="#fff" filter="url(#sh)"/>
+        <circle cx="186" cy="186" r="18" fill="url(#g-learn)"/><use href="#person" x="173" y="173" width="26" height="26"/>
+        <g class="p-mode on"><circle class="bg" cx="352" cy="186" r="15"/><use href="#m-self" x="344" y="178" width="16" height="16"/></g>
+        <g class="p-mode"><circle class="bg" cx="386" cy="186" r="15"/><use href="#m-live" x="378" y="178" width="16" height="16"/></g>
+        <g class="p-mode"><circle class="bg" cx="420" cy="186" r="15"/><use href="#m-one" x="412" y="178" width="16" height="16"/></g>
+        <rect x="174" y="218" width="252" height="14" rx="7" fill="#F5F7FA"/>
+        <rect id="p-c" x="174" y="218" width="69" height="14" rx="7" fill="#2F6BF3"/>
+        <rect id="p-f" x="247" y="218" width="0" height="14" rx="7" fill="#F4B400" opacity="0"/>
+
+        <path id="p-link" d="M204 250C204 264 124 262 124 274" fill="none" stroke="#9DB3E8" stroke-width="1.6" stroke-dasharray="3 4"/>
+        <circle id="p-dot" r="4.5" fill="#2F6BF3" opacity="0"/>
+
+        <rect x="10" y="274" width="300" height="76" rx="22" fill="#fff" filter="url(#sh)"/>
+        <rect x="28" y="292" width="40" height="40" rx="12" fill="#E9F7EF"/>
+        <rect x="37" y="304" width="22" height="16" rx="4" fill="none" stroke="#0F9D58" stroke-width="2"/><path d="M37 308h22" stroke="#0F9D58" stroke-width="2"/><circle cx="53" cy="314" r="1.8" fill="#0F9D58"/>
+        <rect x="84" y="305" width="190" height="14" rx="7" fill="#F5F7FA"/>
+        <rect id="p-e" x="84" y="305" width="69" height="14" rx="7" fill="#0F9D58"/>
+        <circle id="p-halo" cx="292" cy="312" r="11" fill="none" stroke="#0F9D58" stroke-width="2" opacity="0"/>
+        <g id="p-ok" opacity="0"><circle cx="292" cy="312" r="11" fill="#0F9D58"/><path d="M287 312l3.2 3.2 5.8-6.2" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+      </svg>
+    </div>
+
+    <a class="btn btn-dark btn-lg rv d3 cta" href="https://www.classess.com/auth/signup">Create your educator account
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot" id="foot">
+  <div class="fglow" data-f="170" style="--c:var(--g-blue);left:3%"></div>
+  <div class="fglow" data-f="300" style="--c:var(--g-green);left:27%"></div>
+  <div class="fglow" data-f="120" style="--c:var(--g-red);left:51%"></div>
+  <div class="fglow" data-f="240" style="--c:var(--g-yellow);left:75%"></div>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-head">
+        <p class="foot-line">Amplifying the human brain with AI.</p>
+        <ul class="foot-social" aria-label="Classess on social media">
+          <li><a href="https://www.instagram.com/classess.ai/" target="_blank" rel="noopener noreferrer" aria-label="Classess on Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg></a></li>
+          <li><a href="https://in.linkedin.com/company/classess" target="_blank" rel="noopener noreferrer" aria-label="Classess on LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.06c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.8 2.67 4.8 6.13V21h-4v-4.9c0-1.17-.02-2.68-1.63-2.68-1.64 0-1.89 1.28-1.89 2.6V21h-4V9.75Z"/></svg></a></li>
+          <li><a href="https://www.facebook.com/fClassess" target="_blank" rel="noopener noreferrer" aria-label="Classess on Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.87.25-1.46 1.5-1.46h1.6V4.46A21 21 0 0 0 14.27 4.3c-2.3 0-3.87 1.4-3.87 3.98v2.22H7.8v3h2.6V21h3.1Z"/></svg></a></li>
+          <li><a href="https://www.youtube.com/@ClassessAI" target="_blank" rel="noopener noreferrer" aria-label="Classess on YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M22.5 7.2a2.75 2.75 0 0 0-1.94-1.95C18.85 4.8 12 4.8 12 4.8s-6.85 0-8.56.45A2.75 2.75 0 0 0 1.5 7.2 28.6 28.6 0 0 0 1.05 12c0 1.62.15 3.23.45 4.8a2.75 2.75 0 0 0 1.94 1.95c1.71.45 8.56.45 8.56.45s6.85 0 8.56-.45a2.75 2.75 0 0 0 1.94-1.95c.3-1.57.45-3.18.45-4.8 0-1.62-.15-3.23-.45-4.8ZM9.8 15.05v-6.1L15.5 12l-5.7 3.05Z"/></svg></a></li>
+        </ul>
+      </div>
+      <nav class="foot-cols" aria-label="Footer">
+        <div><h2>Learn</h2><a href="https://www.classess.com/learn">Learn on Classess</a><a href="https://www.classess.com/teachers">Find a teacher</a><a href="https://www.classess.com/learn/personalised">Personalised learning</a><a href="https://www.classess.com/learn/lessons">Interactive lessons</a><a href="https://www.classess.com/learn/build">Build your own course</a><a href="https://www.classess.com/learn/doubts">Doubts</a><a href="https://www.classess.com/learn/live">Live classes</a><a href="https://www.classess.com/learn/practice">Practice</a><a href="https://www.classess.com/compare/online-vs-home-tuition">Online vs home tuition</a><a href="https://www.classess.com/compare/online-vs-coaching-centre">Online classes vs coaching</a></div>
+        <div><h2>Teach</h2><a href="https://www.classess.com/teach">Teach on Classess</a><a href="https://www.classess.com/teach/create">Create courses with AI</a><a href="https://www.classess.com/teach/content">Interactive content</a><a href="https://www.classess.com/teach/classes">Classes and whiteboard</a><a href="https://www.classess.com/teach/assessments">Assessments</a><a href="https://www.classess.com/teach/digital-mind">Digital Mind</a><a href="https://www.classess.com/teach/earnings">Earnings</a><a href="https://www.classess.com/teach/work-from-home">Teach from home</a><a href="https://www.classess.com/compare/teach-online-vs-home-tuition">Teaching online vs home tuitions</a><a href="https://www.classess.com/compare/choosing-a-teaching-platform">Choosing a teaching platform</a></div>
+        <div><h2>Institutes</h2><a href="https://www.classess.com/institutes">Bring your institute online</a><a href="https://www.classess.com/help/institutes">Help for institutes</a></div>
+        <div><h2>Company</h2><a href="https://www.classess.com/why-classess">Why Classess</a><a href="https://www.classess.com/facts">Classess facts</a><a href="https://www.classess.com/partners">Partner Program</a><a href="https://www.classess.com/about">About</a><a href="https://www.classess.com/blog">Blog</a><a href="https://www.classess.com/faq">FAQ</a><a href="https://www.classess.com/trust">Trust and safety</a><a href="https://www.classess.com/contact">Contact</a></div>
+        <div><h2>Support</h2><a href="https://www.classess.com/help">Help centre</a><a href="https://www.classess.com/help/getting-started">Getting started</a><a href="https://www.classess.com/help/payments">Payments and refunds</a><a href="https://www.classess.com/help/account">Account and privacy</a><a href="https://www.classess.com/help/ai-safety">AI and safety</a></div>
+      </nav>
+    </div>
+    <svg class="foot-logo" viewBox="0 0 358 74" role="img" aria-label="Classess">
+      <g transform="translate(-2 0)" fill="#FFFFFF" color="#FFFFFF">
+        <use href="#cl-word"/>
+        <use class="sp" href="#cl-sp0" data-t="-60,-46,70"/>
+        <use class="sp" href="#cl-sp1" data-t="-92,-20,-80"/>
+        <use class="sp" href="#cl-sp2" data-t="70,-44,60"/>
+        <use class="sp" href="#cl-sp3" data-t="96,-10,-90"/>
+      </g>
+    </svg>
+    <p class="foot-disclaimer">Classess is not affiliated with, endorsed by or sponsored by Cambridge University Press &amp; Assessment, CBSE, CISCE or any other examination board. Board and exam names are used only to say what a course or paper follows.</p>
+    <div class="foot-legal">
+      <span>© 2026 Classess®, Dot e Ventures Pvt Ltd</span>
+      <span class="fl-links"><a href="https://www.classess.com/privacy">Privacy</a><a href="https://www.classess.com/terms">Terms</a><a href="https://www.classess.com/grievance">Grievances</a><a href="https://www.classess.com/privacy#cookies">Cookie settings</a><a href="mailto:hello@classess.com" title="Privacy and Data Protection Officer">hello<wbr>@classess.com</a></span>
+    </div>
+  </div>
+</footer>
+
+<div class="dock" id="dock">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#spark" fill="#4285F4"/></svg>
+  <a class="btn btn-dark btn-sm cta" href="https://www.classess.com/auth/signup">Create your educator account</a>
+</div>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* where "Create your educator account" goes: the Classess sign-up page */
+  const EDUCATOR_SIGNUP_URL = 'https://www.classess.com/auth/signup';
+  $$('.cta').forEach(a => { a.href = EDUCATOR_SIGNUP_URL; });
+
+  /* nav shadow + floating CTA (shown between the hero and the price section) */
+  const nav = $('#nav'), dock = $('#dock');
+  let heroOut = false, endIn = false;
+  const sync = () => dock.classList.toggle('show', heroOut && !endIn);
+  new IntersectionObserver(([e]) => { heroOut = !e.isIntersecting; sync(); }, {threshold: .15}).observe($('.hero'));
+  new IntersectionObserver(([e]) => { endIn = e.isIntersecting; sync(); }, {threshold: .1}).observe($('#pricing'));
+  addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 20), {passive: true});
+
+  /* reveal on scroll */
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {rootMargin: '0px 0px -8% 0px'});
+  $$('.rv').forEach(el => io.observe(el));
+
+  /* timeline helper: runs render(t) on a looping clock while the scene is on screen */
+  const clamp = x => Math.max(0, Math.min(1, x));
+  const seg = (t, a, b) => clamp((t - a) / (b - a));
+  const ease = x => x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+  const lerp = (a, b, k) => a + (b - a) * k;
+  const scene = (el, T, render, still) => {
+    render(reduce ? still : 0);
+    if (reduce) return;
+    let raf = 0, clock = 0, last = 0;
+    const frame = now => { clock += Math.min(64, now - (last || now)); last = now; render((clock / 1000) % T); raf = requestAnimationFrame(frame); };
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting && !raf) { last = 0; raf = requestAnimationFrame(frame); }
+      else if (!e.isIntersecting && raf) { cancelAnimationFrame(raf); raf = 0; }
+    }).observe(el);
+  };
+  /* position along [[time, x, y], …] keyframes */
+  const track = (t, kf) => {
+    if (t <= kf[0][0]) return [kf[0][1], kf[0][2]];
+    for (let i = 1; i < kf.length; i++) if (t <= kf[i][0]) {
+      const [t0, x0, y0] = kf[i - 1], [t1, x1, y1] = kf[i], k = ease(seg(t, t0, t1));
+      return [lerp(x0, x1, k), lerp(y0, y1, k)];
+    }
+    const l = kf[kf.length - 1]; return [l[1], l[2]];
+  };
+  const at = (el, a) => { for (const k in a) el.setAttribute(k, a[k]); };
+  const NS = 'http://www.w3.org/2000/svg';
+  const mk = (tag, attrs, parent) => { const n = document.createElementNS(NS, tag); at(n, attrs); parent && parent.append(n); return n; };
+
+  /* hero: Vidya drafts the course → the educator reviews (and edits) every lesson → publish → teach your way */
+  {
+    const svg = $('#build'), q = s => svg.querySelector(s);
+    const all = q('#b-all'), type = q('#b-type'), gen = $$('#b-gen circle', svg);
+    const rows = $$('.b-row', svg), oks = $$('.b-ok', svg), sts = $$('.b-st', svg), l1 = $$('.b-l1', svg);
+    const pen = q('#b-pen'), pub = q('#b-pub'), pubL = q('#b-publbl'), pubOk = q('#b-pubok'), modes = $$('.b-mode', svg), cur = q('#b-cur'), click = q('#b-click');
+    const Y = [84, 140, 196, 252], TK = [4.55, 6.75, 7.65, 8.75], PUB = 9.8;
+    const CUR = [[3.4, 300, 410], [4.2, 410, 110], [4.8, 410, 110], [5.4, 410, 166], [6.85, 410, 166], [7.3, 410, 222], [7.9, 410, 222], [8.4, 410, 278], [9.0, 410, 278], [9.6, 372, 358], [10.6, 372, 358], [11.4, 480, 430]];
+    const CLICKS = [...TK, 9.7];
+    scene(svg, 12.4, t => {
+      all.setAttribute('opacity', ease(seg(t, 0, .35)) * (1 - ease(seg(t, 11.8, 12.25))));
+      type.setAttribute('width', 150 * ease(seg(t, .3, 1.3)));
+      const generating = t > 1.3 && t < 3.4;
+      gen.forEach((c, k) => c.setAttribute('opacity', generating ? .3 + .7 * (.5 + .5 * Math.sin(t * 9 - k * 1.2)) : 0));
+      rows.forEach((r, i) => {
+        const k = ease(seg(t, 1.5 + i * .45, 1.95 + i * .45));
+        at(r, {opacity: k, transform: `translate(0 ${Y[i] + 10 * (1 - k)})`});
+        oks[i].setAttribute('opacity', ease(seg(t, TK[i], TK[i] + .2)));
+        sts[i].setAttribute('opacity', t >= TK[i] ? 0 : 1);
+      });
+      // the educator rewrites part of the second lesson before approving it
+      const w = t < 6 ? lerp(140, 60, ease(seg(t, 5.6, 6))) : lerp(60, 170, ease(seg(t, 6, 6.5)));
+      at(l1[1], {width: w, fill: t >= 6 ? '#9DB3E8' : '#CFD7E6'});
+      at(pen, {opacity: ease(seg(t, 5.45, 5.65)) * (1 - ease(seg(t, 6.5, 6.7))), transform: `translate(${84 + w + 6} ${140 + 22})`});
+      const done = t >= PUB;
+      pub.setAttribute('fill', done ? '#0F9D58' : t >= 9 ? '#0E0F12' : '#C9D1E0');
+      pubL.setAttribute('opacity', done ? 0 : 1);
+      pubOk.setAttribute('opacity', done ? 1 : 0);
+      modes.forEach((m, j) => m.classList.toggle('on', t >= 10.1 + j * .3));
+      const [x, y] = track(t, CUR);
+      at(cur, {transform: `translate(${x} ${y})`, opacity: t >= 3.4 && t < 11.4 ? 1 : 0});
+      const c = CLICKS.find(c => t >= c && t < c + .45);
+      if (c !== undefined) { const k = (t - c) / .45; at(click, {cx: x, cy: y, r: 4 + 12 * k, opacity: 1 - k}); }
+      else click.setAttribute('opacity', 0);
+    }, 11);
+  }
+
+  /* 1 · Vidya drafts the outline: chapters and their lessons appear one by one */
+  {
+    const svg = $('#outline'), its = $$('.o-it', svg), sp = svg.querySelector('#o-spark'), dots = $$('#o-gen circle', svg), body = svg.querySelector('#o-body');
+    const P = its.map(el => [+el.dataset.x, +el.dataset.y]), T0 = .8, D = .38, END = T0 + its.length * D;
+    scene(svg, 7.4, t => {
+      body.setAttribute('opacity', 1 - ease(seg(t, 6.6, 7.1)));
+      its.forEach((el, k) => { const a = ease(seg(t, T0 + k * D, T0 + k * D + .3)); at(el, {opacity: a, transform: `translate(${-8 * (1 - a)} 0)`}); });
+      const f = Math.max(0, Math.min(its.length - 1.001, (t - T0) / D)), i = Math.floor(f), j = Math.min(its.length - 1, i + 1), k = ease(clamp((f - i) * 2.5));
+      const x = lerp(P[i][0], P[j][0], k), y = lerp(P[i][1], P[j][1], k) + Math.sin(t * 6) * 1.5;
+      const vis = ease(seg(t, T0 - .3, T0)) * (1 - ease(seg(t, END, END + .4)));
+      at(sp, {transform: `translate(${x} ${y}) rotate(${t * 90} 0 0)`, opacity: vis});
+      dots.forEach((c, n) => c.setAttribute('opacity', t < END ? .3 + .7 * (.5 + .5 * Math.sin(t * 9 - n * 1.2)) : .25));
+    }, 6);
+  }
+
+  /* 2 · the chapter blueprint fills in, part by part, lesson by lesson */
+  {
+    const svg = $('#blueprint'), body = svg.querySelector('#bp-body'), C = ['#2F6BF3', '#F4B400', '#0F9D58'], blocks = [], ticks = [];
+    for (let c = 0; c < 3; c++) {
+      const x = 36 + c * 96;
+      for (let r = 0; r < 3; r++) {
+        const y = 84 + r * 62, g = mk('g', {}, body);
+        mk('rect', {x: x + 3, y: y + 3, width: 70, height: 46, rx: 10, fill: '#fff', filter: 'url(#sh)'}, g);
+        mk('circle', {cx: x + 16, cy: y + 17, r: 5, fill: C[r]}, g);
+        mk('rect', {x: x + 26, y: y + 14, width: 38, height: 6, rx: 3, fill: '#CFD7E6'}, g);
+        mk('rect', {x: x + 12, y: y + 30, width: 52, height: 5, rx: 2.5, fill: '#E2E7F0'}, g);
+        mk('rect', {x: x + 12, y: y + 39, width: 36, height: 5, rx: 2.5, fill: '#E2E7F0'}, g);
+        blocks.push(g);
+      }
+      const tk = mk('g', {}, body);
+      mk('circle', {cx: x + 38, cy: 272, r: 8, fill: '#0F9D58'}, tk);
+      mk('path', {d: `M${x + 34} 272l2.6 2.6 5-5.4`, fill: 'none', stroke: '#fff', 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round'}, tk);
+      ticks.push(tk);
+    }
+    scene(svg, 7.6, t => {
+      body.setAttribute('opacity', 1 - ease(seg(t, 6.8, 7.3)));
+      blocks.forEach((b, k) => { const a = ease(seg(t, .6 + k * .42, .95 + k * .42)); at(b, {opacity: a, transform: `translate(0 ${-18 * (1 - a)})`}); });
+      ticks.forEach((tk, c) => { const s = .6 + (c * 3 + 2) * .42 + .45; tk.setAttribute('opacity', ease(seg(t, s, s + .2))); });
+    }, 6);
+  }
+
+  /* 3 · each format takes a turn: slides build, video plays, worksheet gets ticked, flashcard flips */
+  {
+    const svg = $('#formats'), tiles = $$('.fm-t', svg), bars = $$('.fm-bar', svg), pg = $$('.fm-pg', svg), prog = svg.querySelector('#fm-prog');
+    const boxes = $$('.fm-box', svg), card = svg.querySelector('#fm-card'), front = svg.querySelector('#fm-front'), back = svg.querySelector('#fm-back');
+    const H = [22, 34, 16], POS = [[24, 24], [176, 24], [24, 156], [176, 156]];
+    scene(svg, 8, t => {
+      const act = Math.floor(t / 2), lt = t % 2;
+      tiles.forEach((el, i) => {
+        const k = i === act ? ease(seg(lt, 0, .3)) * (1 - ease(seg(lt, 1.7, 2))) : 0;
+        el.setAttribute('transform', `translate(${POS[i][0]} ${POS[i][1] - 5 * k})`);
+        el.classList.toggle('on', i === act);
+      });
+      const s = act === 0 ? seg(lt, .15, 1.2) : 1;
+      bars.forEach((b, j) => { const h = H[j] * ease(clamp(s * 1.6 - j * .3)); at(b, {height: h, y: 72 - h}); });
+      const page = act === 0 ? Math.min(2, Math.floor(lt / .67)) : 0;
+      pg.forEach((c, j) => c.classList.toggle('on', j === page));
+      prog.setAttribute('width', act === 1 ? lerp(8, 116, seg(lt, .1, 1.9)) : 40);
+      boxes.forEach((b, j) => b.classList.toggle('done', act === 2 ? lt > .35 + j * .45 : true));
+      const ang = act === 3 ? Math.PI * (ease(seg(lt, .25, .85)) - ease(seg(lt, 1.15, 1.75))) : 0, sx = Math.cos(ang);
+      card.setAttribute('transform', `translate(66 56) scale(${Math.max(.02, Math.abs(sx)).toFixed(3)} 1)`);
+      front.setAttribute('opacity', sx >= 0 ? 1 : 0);
+      back.setAttribute('opacity', sx < 0 ? 1 : 0);
+    }, 1);
+  }
+
+  /* 4 · self-paced (move through it at your own pace) → live batch → one-to-one */
+  {
+    const svg = $('#modes'), rows = $$('.md-r', svg), dot = svg.querySelector('#md-dot'), pf = svg.querySelector('#md-pf'), cps = $$('.md-cp', svg);
+    const sb = $$('.md-sb', svg), st = $$('.md-st', svg), od = svg.querySelector('#md-od'), ha = svg.querySelector('#md-ha'), hb = svg.querySelector('#md-hb');
+    const CPX = [110, 160, 210, 260];
+    const PACE = [[0, 74, 0], [.45, 110, 0], [.8, 110, 0], [1.2, 160, 0], [1.45, 160, 0], [1.85, 210, 0], [2.05, 210, 0], [2.5, 260, 0], [3, 260, 0]];
+    const ring = (el, k) => at(el, {r: 16 + 10 * k, opacity: k > 0 && k < 1 ? .8 * (1 - k) : 0});
+    scene(svg, 9, t => {
+      const act = Math.floor(t / 3), lt = t % 3;
+      rows.forEach((r, i) => r.classList.toggle('on', i === act));
+      const p = act === 0 ? track(lt, PACE)[0] : 260;
+      dot.setAttribute('transform', `translate(${p} 38)`);
+      pf.setAttribute('width', p - 74);
+      cps.forEach((c, j) => c.classList.toggle('done', p >= CPX[j] - .5));
+      sb.forEach((b, j) => { const h = act === 1 ? 6 + 10 * (.5 + .5 * Math.sin(t * 11 + j * 1.7)) : 8; at(b, {height: h, y: 38 - h / 2}); });
+      st.forEach((g, j) => g.setAttribute('transform', `translate(0 ${act === 1 ? -2.5 * Math.max(0, Math.sin(t * 5 - j * .8)) : 0})`));
+      if (act === 2) {
+        const go = ease(seg(lt, .2, 1.1)), back = ease(seg(lt, 1.6, 2.5));
+        od.setAttribute('cx', lerp(112, 234, go - back));
+        od.setAttribute('fill', lt < 1.35 ? '#2F6BF3' : '#0F9D58');
+        ring(hb, seg(lt, 1.1, 1.7)); ring(ha, seg(lt, 2.5, 3));
+      } else { od.setAttribute('cx', 112); ring(ha, 0); ring(hb, 0); }
+    }, 1.6);
+  }
+
+  /* 5 · a student's question reaches Digital Mind, it connects what it knows and answers */
+  {
+    const svg = $('#mind'), net = svg.querySelector('#mn-net'), q = s => svg.querySelector(s);
+    const qb = q('#mn-q'), ab = q('#mn-a'), al = $$('.mn-al', svg), dq = q('#mn-dq'), da = q('#mn-da'), halo = q('#mn-halo'), body = q('#mn-body');
+    const C = [170, 118], COL = ['#4285F4', '#0F9D58', '#F4B400', '#DB4437'], lines = [], nodes = [];
+    for (let i = 0; i < 8; i++) {
+      const a = (-90 + i * 45) * Math.PI / 180, x = C[0] + 92 * Math.cos(a), y = C[1] + 82 * Math.sin(a);
+      lines.push(mk('line', {x1: C[0], y1: C[1], x2: x, y2: y, stroke: '#DCE4F5', 'stroke-width': 2}, net));
+      nodes.push(mk('circle', {cx: x, cy: y, r: 7, fill: '#fff', stroke: '#C9D1E0', 'stroke-width': 2}, net));
+    }
+    const bez = (k, a, c, b) => [(1 - k) ** 2 * a[0] + 2 * (1 - k) * k * c[0] + k * k * b[0], (1 - k) ** 2 * a[1] + 2 * (1 - k) * k * c[1] + k * k * b[1]];
+    scene(svg, 7.4, t => {
+      body.setAttribute('opacity', 1 - ease(seg(t, 6.6, 7.1)));
+      const a = ease(seg(t, .2, .5));
+      at(qb, {opacity: a, transform: `translate(0 ${8 * (1 - a)})`});
+      const kq = seg(t, .6, 1.2), [qx, qy] = bez(ease(kq), [90, 228], [96, 150], C);
+      at(dq, {cx: qx, cy: qy, opacity: kq > 0 && kq < 1 ? 1 : 0});
+      nodes.forEach((n, i) => {
+        const on = t >= 1.25 + i * .2;
+        n.setAttribute('fill', on ? COL[i % 4] : '#fff');
+        n.setAttribute('stroke', on ? COL[i % 4] : '#C9D1E0');
+        at(lines[i], {stroke: on ? '#9DB3E8' : '#DCE4F5'});
+      });
+      const pulse = t > 1.2 && t < 3 ? .5 + .5 * Math.sin(t * 8) : 0;
+      halo.setAttribute('r', 44 + 8 * pulse);
+      const ka = seg(t, 3, 3.5), [ax, ay] = bez(ease(ka), C, [244, 150], [250, 228]);
+      at(da, {cx: ax, cy: ay, opacity: ka > 0 && ka < 1 ? 1 : 0});
+      const b = ease(seg(t, 3.4, 3.7));
+      at(ab, {opacity: b, transform: `translate(0 ${8 * (1 - b)})`});
+      al.forEach((l, j) => l.setAttribute('width', [100, 74][j] * ease(seg(t, 3.6 + j * .3, 4.1 + j * .3))));
+    }, 5);
+  }
+
+  /* price: the educator sets the price → the student pays it (+ a separate fee only for live / one-to-one) → the educator gets the full course price */
+  {
+    const svg = $('#price'), q = s => svg.querySelector(s);
+    const knob = q('#p-knob'), fill = q('#p-fill'), pc = q('#p-c'), pfee = q('#p-f'), pe = q('#p-e'), ok = q('#p-ok'), halo = q('#p-halo'), dot = q('#p-dot'), link = q('#p-link'), modes = $$('.p-mode', svg);
+    const L = link.getTotalLength();
+    scene(svg, 10, t => {
+      const k = t < 2 ? lerp(120, 250, ease(seg(t, .4, 2))) : lerp(250, 120, ease(seg(t, 7.6, 9.2)));
+      at(knob, {cx: k}); fill.setAttribute('width', k - 34);
+      const cw = (k - 34) * .8;
+      pc.setAttribute('width', cw); pe.setAttribute('width', cw);
+      const mode = t < 3.6 ? 0 : t < 5.6 ? 1 : t < 7.2 ? 2 : 0;
+      modes.forEach((m, j) => m.classList.toggle('on', j === mode));
+      const fw = 56 * ease(seg(t, 3.7, 4.2)) * (1 - ease(seg(t, 7.2, 7.7)));
+      at(pfee, {x: 174 + cw + 4, width: fw, opacity: fw > .5 ? 1 : 0});
+      const tr = [[2.1, 2.8], [9.3, 9.9]].find(([a, b]) => t >= a && t <= b);
+      if (tr) { const p = link.getPointAtLength(L * ease(seg(t, tr[0], tr[1]))); at(dot, {cx: p.x, cy: p.y, opacity: 1}); }
+      else dot.setAttribute('opacity', 0);
+      ok.setAttribute('opacity', ease(seg(t, 2.8, 3)));
+      const h = seg(t, 4.2, 5);
+      at(halo, {r: 11 + 12 * h, opacity: h > 0 && h < 1 ? .8 * (1 - h) : 0});
+    }, 5);
+  }
+
+  /* footer: glows rise and logo sparkles settle as the footer scrolls in */
+  const foot = $('#foot'), glows = $$('.fglow', foot), sps = $$('.foot-logo .sp', foot);
+  const footMotion = () => {
+    const r = foot.getBoundingClientRect();
+    const p = reduce ? 1 : Math.min(1, Math.max(0, (innerHeight - r.top) / Math.min(r.height, innerHeight * 1.2)));
+    const q = 1 - p;
+    glows.forEach(g => { g.style.transform = `translate3d(0,${(+g.dataset.f * q).toFixed(1)}px,0)`; });
+    sps.forEach(s => {
+      const [x, y, rot] = s.dataset.t.split(',').map(Number);
+      s.style.transform = `translate(${(x * q).toFixed(1)}px,${(y * q).toFixed(1)}px) rotate(${(rot * q).toFixed(1)}deg) scale(${(1 + 2.6 * q).toFixed(3)})`;
+    });
+  };
+  let raf = 0;
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; footMotion(); }); }, {passive: true});
+  addEventListener('resize', footMotion);
+  footMotion();
+})();
+</script>
+</body>
+</html>
